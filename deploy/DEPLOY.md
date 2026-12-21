@@ -17,8 +17,10 @@ Run the checkout steps as `support`. The `sudo` steps need a lincoln admin.
 cd /opt/support/tools/log_analyzer
 git status --short
 #   expected:  M server_config.json, M */__pycache__/*.cpython-310.pyc, ?? webserver/nohup.out
-git rev-parse HEAD > ~/log_analyzer.prev_head
-cp -p server_config.json ~/log_analyzer.server_config.json.bak
+# Back up the pre-venv state once. If you repeat this step, the existing backups
+# are kept, so the rollback still returns to the original state.
+[ -e ~/log_analyzer.prev_head ] || git rev-parse HEAD > ~/log_analyzer.prev_head
+[ -e ~/log_analyzer.server_config.json.bak ] || cp -p server_config.json ~/log_analyzer.server_config.json.bak
 
 # The .pyc files were committed by mistake and are removed by this branch.
 # Discard their local changes so that git can switch the checkout.
@@ -50,7 +52,9 @@ database connection.
 ## 2. Swap the unit
 
 ```bash
-sudo cp -p /etc/systemd/system/log_analyzer_server.service /etc/systemd/system/log_analyzer_server.service.pre-venv
+# Keep the first backup if this step is repeated, so it always holds the old unit.
+sudo test -e /etc/systemd/system/log_analyzer_server.service.pre-venv \
+  || sudo cp -p /etc/systemd/system/log_analyzer_server.service /etc/systemd/system/log_analyzer_server.service.pre-venv
 sudo install -m 644 /opt/support/tools/log_analyzer/deploy/log_analyzer_server.service /etc/systemd/system/log_analyzer_server.service
 sudo systemctl daemon-reload
 sudo systemctl restart log_analyzer_server
