@@ -1,0 +1,17 @@
+# systemd unit for the log analyzer web server on lincoln.
+# Install as /etc/systemd/system/log_analyzer_server.service (see deploy/DEPLOY.md).
+# Runs from the checkout's own venv, not from ~support/.local or system Python.
+[Unit]
+Description=Log Analyzer Web Server
+After=network.target
+
+[Service]
+User=support
+WorkingDirectory=/opt/support/tools/log_analyzer/webserver
+ExecStart=/opt/support/tools/log_analyzer/.venv/bin/gunicorn --workers 3 --bind 0.0.0.0:5001 app:app
+Restart=always
+Environment=PATH=/opt/support/tools/log_analyzer/.venv/bin:/usr/bin:/usr/local/bin
+Environment=GO_ENV=production
+
+[Install]
+WantedBy=multi-user.target
