@@ -75,9 +75,11 @@ Rollback works only while Python 3.10 and `~support/.local` still exist, that
 is, before the OS upgrade.
 
 ```bash
+# Run by an admin. The checkout belongs to support, and step 1 saved the old
+# HEAD in support's home, so read it from there and run git as support.
+sudo -u support git -C /opt/support/tools/log_analyzer checkout "$(sudo cat ~support/log_analyzer.prev_head)"
 sudo cp -p /etc/systemd/system/log_analyzer_server.service.pre-venv /etc/systemd/system/log_analyzer_server.service
 sudo systemctl daemon-reload && sudo systemctl restart log_analyzer_server
-cd /opt/support/tools/log_analyzer && git checkout "$(cat ~/log_analyzer.prev_head)"
 ```
 
 ## 5. After the Ubuntu 24.04 upgrade
