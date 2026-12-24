@@ -21,6 +21,8 @@ A modern, maintainable, and efficient log analysis tool for YugabyteDB support b
 
 ## 🛠️ Installation
 
+To deploy on lincoln (pinned `requirements-deploy.txt`, venv, systemd unit), see [deploy/DEPLOY.md](deploy/DEPLOY.md).
+
 1. **Clone the repository**:
    ```bash
    git clone <repository-url>

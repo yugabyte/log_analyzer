@@ -1,0 +1,33 @@
+# Pinned runtime dependencies for deploying on lincoln from a venv
+# (<checkout>/.venv). Covers the web server (webserver/app.py under gunicorn)
+# and the CLI analyzer (log_analyzer.py). tablet_report_parser.py is stdlib only.
+#
+# Versions match what the service ran with from ~support/.local on Python 3.10
+# (Dec 2026), except Werkzeug 3.0.3 -> 3.0.6 (security fixes, same 3.0 series).
+# Tested on Python 3.12 (Ubuntu 24.04) and Python 3.10 (Ubuntu 22.04).
+# Development and test tools stay in requirements.txt.
+
+# Web server
+gunicorn==23.0.0
+packaging==25.0
+Flask==3.0.3
+Werkzeug==3.0.6
+Jinja2==3.1.6
+MarkupSafe==2.1.5
+itsdangerous==2.2.0
+click==8.1.3
+blinker==1.8.2
+
+# Database. The -binary wheel bundles libpq, so no compiler or libpq-dev is needed.
+psycopg2-binary==2.9.10
+
+# Analysis
+duckdb==1.4.3
+PyYAML==6.0.2
+
+# Console output
+colorama==0.4.6
+rich==14.1.0
+markdown-it-py==3.0.0
+mdurl==0.1.2
+Pygments==2.19.1
